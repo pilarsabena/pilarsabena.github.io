@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>María Pilar Sabena · Ingeniería, números y personas</title>
+<meta name="description" content="María Pilar Sabena: estudiante de último cuatrimestre de Ingeniería en Computación (UNC), con experiencia en contabilidad, ventas internacionales y desarrollo con IA.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%23d9733f'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='white' font-family='Georgia'>P</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf7ef; --ink:#2f3a4a; --soft:#5b6576; --mute:#8a8f99;
+  --terra:#d9733f; --peach:#f3b59a; --sage:#8a9a6b; --sage2:#c9d2b4; --gold:#e8b23a; --sky:#6b8fb0;
+  --hand:'Caveat',cursive; --head:'Fraunces',Georgia,serif; --body:'Nunito',system-ui,sans-serif;
+  --rough:255px 18px 225px 18px/18px 225px 18px 255px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.04rem;line-height:1.65;overflow-x:clip}
+::selection{background:var(--peach)}
+a{color:inherit}
+:focus-visible{outline:3px dashed var(--terra);outline-offset:4px;border-radius:6px}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .35 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.blobs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:url(#watercolor) blur(18px);opacity:.5;animation:float 30s ease-in-out infinite alternate}
+.b1{width:420px;height:320px;left:-120px;top:8%;background:radial-gradient(circle at 40% 40%,#f2a98c,transparent 70%)}
+.b2{width:380px;height:300px;right:-110px;top:35%;background:radial-gradient(circle,#c9d2b4,transparent 70%);animation-duration:36s}
+.b3{width:360px;height:280px;left:20%;bottom:-120px;background:radial-gradient(circle,#f6cf9a,transparent 70%);animation-duration:40s}
+@keyframes float{to{transform:translate(40px,-30px) scale(1.08)}}
+
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem clamp(1rem,4vw,3rem);background:rgba(251,247,239,.85);backdrop-filter:blur(8px)}
+.logo{font-family:var(--hand);font-weight:700;font-size:1.9rem;text-decoration:none;line-height:1}
+.logo span{color:var(--terra)}
+.navr{display:flex;align-items:center;gap:.6rem}
+.chip{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.9rem;text-decoration:none;color:var(--ink);padding:.42rem .85rem;border:2px solid var(--ink);border-radius:var(--rough);background:var(--paper);cursor:pointer;transition:transform .2s,background .2s;font-family:var(--body)}
+.chip:hover{transform:rotate(-2deg) translateY(-1px);background:#fff}
+.lang{display:flex;border:2px solid var(--ink);border-radius:var(--rough);overflow:hidden}
+.lang button{border:0;background:none;font:700 .85rem var(--body);padding:.4rem .7rem;cursor:pointer;color:var(--soft)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+@media(max-width:640px){.chip .t{display:none}.logo{font-size:1.6rem}}
+
+main,footer{position:relative;z-index:1}
+section{padding:5.5rem clamp(1rem,6vw,6rem);max-width:1180px;margin:0 auto}
+.kick{font-family:var(--hand);font-size:1.6rem;color:var(--terra);display:block;transform:rotate(-2deg)}
+h2{font-family:var(--head);font-weight:700;font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.05;margin-bottom:2.2rem;display:inline-block;position:relative}
+h2 svg{position:absolute;left:0;bottom:-.35em;width:100%;height:.45em;overflow:visible}
+h2 svg path{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.4s ease}
+.seen h2 svg path{stroke-dashoffset:0}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.seen .reveal,.reveal.seen{opacity:1;transform:none}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:2.5rem;min-height:calc(100svh - 64px);padding-top:2rem;padding-bottom:3rem}
+.hi{font-family:var(--hand);font-size:clamp(1.7rem,3vw,2.3rem);color:var(--terra);transform:rotate(-3deg);display:inline-block}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(2.8rem,7vw,5.4rem);line-height:.98;letter-spacing:-1.5px;margin:.3rem 0 1rem}
+h1 .u{position:relative;white-space:nowrap}
+h1 .u svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.38em;overflow:visible}
+.ulpath{stroke-dasharray:340;stroke-dashoffset:340;animation:draw 1.6s ease .6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.claim{font-family:var(--head);font-weight:500;font-size:clamp(1.15rem,2.1vw,1.45rem);line-height:1.4;max-width:30ch}
+.claim .w{font-family:var(--hand);font-weight:700;font-size:1.35em;color:var(--terra);display:inline-block;min-width:6ch;transition:opacity .25s}
+.lead{color:var(--soft);max-width:52ch;margin-top:1rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.btn{font-weight:700;text-decoration:none;padding:.8rem 1.4rem;border:2.5px solid var(--ink);border-radius:var(--rough);transition:transform .2s,box-shadow .2s;cursor:pointer;font-size:1rem;font-family:var(--body)}
+.btn.main{background:var(--terra);color:#fff;border-color:var(--terra);box-shadow:4px 5px 0 var(--ink)}
+.btn.main:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:6px 7px 0 var(--ink)}
+.btn.ghost{background:var(--paper);color:var(--ink);box-shadow:4px 5px 0 var(--sage)}
+.btn.ghost:hover{transform:translate(-2px,-2px) rotate(1deg)}
+.portrait{position:relative;width:100%;max-width:430px;aspect-ratio:1/1;justify-self:center}
+.portrait svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.portrait .back{z-index:0}.portrait .front{z-index:2}
+@keyframes breathe{50%{transform:translateY(-5px)}}
+.portrait .mid{z-index:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+.draw{stroke-dasharray:var(--len,1200);stroke-dashoffset:var(--len,1200);animation:drawin 2s ease forwards;animation-delay:var(--d,0s)}
+@keyframes drawin{to{stroke-dashoffset:0}}
+.fade{opacity:0;animation:fadein .9s ease forwards;animation-delay:var(--d,0s)}
+@keyframes fadein{to{opacity:1}}
+.ai{cursor:pointer}
+.ai .glow{opacity:0;transition:opacity .3s}
+.ai.on .glow{opacity:1}
+.tip{position:absolute;pointer-events:none;background:#fff;border:2px solid var(--ink);border-radius:var(--rough);padding:.5rem .8rem;font-size:.9rem;width:230px;box-shadow:3px 4px 0 var(--peach);opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;z-index:5}
+.tip.on{opacity:1;transform:none}
+.tip b{font-family:var(--hand);font-size:1.3rem;color:var(--terra);display:block;line-height:1}
+.hint{display:block;text-align:center;margin-top:-.4rem;font-family:var(--hand);font-size:1.35rem;color:var(--sage)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:auto}.portrait{order:-1;max-width:420px}}
+
+/* about */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:start}
+.about p{font-size:1.12rem;margin-bottom:1rem;max-width:58ch}
+.about p strong{background:linear-gradient(transparent 60%,rgba(232,178,58,.45) 60%)}
+.facts{display:grid;gap:1rem}
+.fact{border:2.5px solid var(--ink);border-radius:var(--rough);padding:1rem 1.2rem;background:#fff;transform:rotate(var(--r,0deg));transition:transform .25s}
+.fact:hover{transform:rotate(0) scale(1.03)}
+.fact strong{font-family:var(--head);font-size:1.4rem;display:block;line-height:1.15}
+.fact span{color:var(--soft);font-size:.95rem}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+
+/* value */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.card{background:#fff;border:2.5px solid var(--ink);border-radius:var(--rough);padding:1.8rem 1.5rem 1.5rem;box-shadow:6px 7px 0 var(--c,var(--peach));transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translate(-3px,-3px) rotate(-1deg);box-shadow:9px 10px 0 var(--c)}
+.card .ico{width:58px;height:58px;margin-bottom:.8rem}
+.card h3{font-family:var(--head);font-size:1.35rem;line-height:1.2;margin-bottom:.5rem}
+.card p{color:var(--soft)}
+@media(max-width:900px){.cards3{grid-template-columns:1fr}}
+
+/* timeline */
+.tl{position:relative;padding-left:3.2rem}
+.tl>svg{position:absolute;left:0;top:0;height:100%;width:40px;overflow:visible}
+.job{position:relative;margin-bottom:2rem;background:#fff;border:2.5px solid var(--ink);border-radius:var(--rough);padding:1.4rem 1.6rem}
+.job.star{box-shadow:8px 9px 0 var(--peach)}
+.job::before{content:'';position:absolute;left:calc(-3.2rem + 8px);top:1.4rem;width:22px;height:22px;border-radius:50%;background:var(--dot,var(--terra));border:2.5px solid var(--ink)}
+.when{font-family:var(--hand);font-size:1.45rem;color:var(--terra);line-height:1}
+.badge{font-family:var(--hand);font-size:1.15rem;background:var(--gold);padding:0 .6rem;border-radius:var(--rough);margin-left:.4rem}
+.job h3{font-family:var(--head);font-size:1.4rem;line-height:1.2;margin:.15rem 0}
+.org{color:var(--mute);font-weight:600;font-size:.95rem}
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.blk{border:2px dashed var(--ink);border-radius:var(--rough);padding:.9rem 1rem;background:var(--paper)}
+.blk h4{font-family:var(--hand);font-size:1.5rem;line-height:1;color:var(--c);margin-bottom:.3rem}
+.blk p{font-size:.95rem;color:var(--soft)}
+.job ul{list-style:none;margin-top:.7rem;display:grid;gap:.45rem}
+.job li{padding-left:1.5rem;position:relative}
+.job li::before{content:'✦';position:absolute;left:0;color:var(--gold)}
+@media(max-width:860px){.blocks{grid-template-columns:1fr}}
+
+/* skills */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.flip{perspective:1000px;min-height:265px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;min-height:265px;transition:transform .6s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}
+.flip:hover .flip-in,.flip:focus-within .flip-in,.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2.5px solid var(--ink);border-radius:var(--rough);padding:1.3rem 1.4rem;background:#fff;box-shadow:6px 7px 0 var(--c)}
+.face.back{transform:rotateY(180deg);background:var(--bg)}
+.face h3{font-family:var(--hand);font-size:1.9rem;line-height:1;margin-bottom:.7rem}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.tag{font-weight:700;font-size:.88rem;padding:.28rem .7rem;border:2px solid var(--ink);border-radius:var(--rough);background:var(--bg)}
+.face .hint2{margin-top:auto;padding-top:.6rem;align-self:flex-end;font-family:var(--hand);color:var(--mute);font-size:1.15rem}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}}
+
+/* edu + langs */
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.edu article{border-top:3px solid var(--ink);padding-top:1rem}
+.edu h3{font-family:var(--head);font-size:1.2rem;line-height:1.25}
+.edu .org{margin:.2rem 0 .5rem}
+.edu p{color:var(--soft);font-size:.97rem}
+.langs{display:grid;gap:1rem;max-width:720px;margin-top:3rem}
+.lrow{display:grid;grid-template-columns:8rem 1fr 9.5rem;align-items:center;gap:.9rem}
+.lrow strong{font-family:var(--head);font-size:1.12rem}
+.lrow small{color:var(--mute);font-size:.92rem}
+.bar{height:16px;border:2.5px solid var(--ink);border-radius:var(--rough);background:#fff;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--c);transition:width 1.3s ease .2s}
+.seen .bar i{width:var(--p)}
+@media(max-width:800px){.edu{grid-template-columns:1fr}.lrow{grid-template-columns:1fr auto}.lrow .bar{grid-column:1/-1;order:3}}
+
+/* ground */
+.ground{text-align:center}
+.ground p{max-width:600px;margin:0 auto;font-size:1.12rem}
+.ground p strong{font-family:var(--hand);font-size:1.55em;color:var(--sky)}
+#waves{width:100%;max-width:1000px;height:110px;display:block;margin:1.6rem auto 0}
+
+/* footer */
+footer{text-align:center;padding:4rem 1rem 3rem}
+.bye{font-family:var(--hand);font-weight:700;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.05}
+.bye span{color:var(--terra)}
+.contact{display:flex;justify-content:center;flex-wrap:wrap;gap:.7rem;margin:2rem 0 1.6rem}
+.copy{color:var(--mute);font-size:.85rem;margin-top:2.5rem}
+.toast{position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);opacity:0;z-index:60;background:var(--ink);color:var(--paper);font-family:var(--hand);font-size:1.4rem;padding:.4rem 1.2rem;border-radius:var(--rough);transition:all .3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.ulpath{stroke-dashoffset:0}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <filter id="watercolor"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="8"/><feDisplacementMap in="SourceGraphic" scale="60"/></filter>
+  <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs></svg>
+<div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<nav>
+  <a class="logo" href="#top">pilar<span>.</span></a>
+  <div class="navr">
+    <div class="lang" role="group" aria-label="Idioma / Language"><button data-l="es" aria-pressed="true">ES</button><button data-l="en" aria-pressed="false">EN</button></div>
+    <a class="chip dl" href="Maria-Pilar-Sabena-CV-ES.pdf" download><span aria-hidden="true">↓</span><span class="t">CV</span></a>
+    <a class="chip" href="https://github.com/pilarsabena" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg><span class="t">pilarsabena</span></a>
+  </div>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <span class="hi" data-en="Hi there! I'm">¡Hola! Soy</span>
+    <h1>María Pilar <span class="u">Sabena<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path class="ulpath" d="M4 20 C60 8 120 26 180 14 S270 10 296 18" fill="none" stroke="#d9733f" stroke-width="7" stroke-linecap="round" filter="url(#rough)"/></svg></span></h1>
+    <p class="claim"><span data-en="Engineer in the making, fluent in">Ingeniera en formación que habla el idioma de</span> <span class="w" id="word">los números</span></p>
+    <p class="lead" data-en="I'm in my last semester of Computer Engineering at the National University of Córdoba, doing my final project as an intern at Forest S.R.L. Along the way I learned accounting, taxes and HR from the inside, sold face to face in the US, and made AI part of how I think and build.">Estoy en mi último cuatrimestre de Ingeniería en Computación en la Universidad Nacional de Córdoba, haciendo mi proyecto final en mis prácticas en Forest S.R.L. En el camino aprendí contabilidad, impuestos y recursos humanos desde adentro, vendí cara a cara en EE.UU. y convertí a la IA en parte de cómo pienso y construyo.</p>
+    <div class="cta">
+      <a class="btn main" href="#historia" data-en="Get to know me">Conoceme</a>
+      <a class="btn ghost" href="#contacto" data-en="Let's talk">Hablemos</a>
+    </div>
+  </div>
+  <div>
+    <div class="portrait" id="portrait">
+      <svg class="back" viewBox="0 0 520 520" aria-hidden="true"><g id="aiBack"></g><path id="orbitPath" fill="none" stroke="#8a9a6b" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" opacity=".85"/></svg>
+      <svg class="mid" id="me" viewBox="0 0 520 520" role="img" aria-label="Caricatura de Pilar: melena de rulos castaños, sonrisa pícara y top lila">
+        <defs>
+          <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#ef9b84" opacity=".55"/></pattern>
+          <radialGradient id="skinG" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#f0c39b"/><stop offset="1" stop-color="#dfa77c"/></radialGradient>
+          <radialGradient id="lipG" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#e2735f"/><stop offset="1" stop-color="#b9483d"/></radialGradient>
+          <mask id="faceHole" maskUnits="userSpaceOnUse" x="0" y="0" width="520" height="520"><rect width="520" height="520" fill="#fff"/>
+            <path d="M260 186 C312 184 338 222 338 262 C338 312 306 350 260 356 C214 350 182 312 182 262 C182 222 208 184 260 186 Z" fill="#000"/>
+            <path d="M212 336 L308 336 L340 520 L180 520 Z" fill="#000"/></mask>
+        </defs>
+        <circle class="fade" style="--d:.05s" cx="260" cy="285" r="210" fill="#f6d5cb" opacity=".75"/>
+        <path class="fade" style="--d:.1s" d="M70 120 a70 70 0 0 1 90 -60 l-90 60z M470 400 a70 70 0 0 1 -60 90 l60 -90z" fill="url(#dots)"/>
+        <g class="fade" style="--d:.2s"><g id="person">
+          <g id="hairBack"></g>
+          <!-- shoulders + lilac top -->
+          <path d="M96 520 C100 452 150 420 206 412 C222 410 230 400 232 330 L288 330 C290 400 298 410 314 412 C370 420 420 452 424 520 Z" fill="#e2ad83"/><path d="M96 520 C100 452 150 420 206 412 C222 410 230 400 232 330 M288 330 C290 400 298 410 314 412 C370 420 420 452 424 520" fill="none" stroke="#6a4430" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M150 520 C152 474 172 450 202 438 C222 462 298 462 318 438 C348 450 368 474 370 520 Z" fill="#cdb8e6" stroke="#6a4430" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M202 438 C222 462 298 462 318 438 C300 470 220 470 202 438 Z" fill="#b8a1d6"/>
+          <path d="M178 452 C176 480 176 500 178 520 M342 452 C344 480 344 500 342 520" stroke="#b8a1d6" stroke-width="10" stroke-linecap="round" fill="none" opacity=".7"/>
+          <!-- neck -->
+          <defs><linearGradient id="neckShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98e65" stop-opacity=".85"/><stop offset="1" stop-color="#c98e65" stop-opacity="0"/></linearGradient></defs>
+          <path d="M232 334 L288 334 L288 380 C270 372 250 372 232 380 Z" fill="url(#neckShade)"/>
+          <g id="head">
+            <ellipse cx="183" cy="270" rx="11" ry="16" fill="#dfa77c" stroke="#6a4430" stroke-width="2.2"/><ellipse cx="337" cy="270" rx="11" ry="16" fill="#dfa77c" stroke="#6a4430" stroke-width="2.2"/>
+            <path d="M260 170 C314 170 340 210 340 258 C340 306 318 342 288 356 C276 362 268 364 260 364 C252 364 244 362 232 356 C202 342 180 306 180 258 C180 210 206 170 260 170 Z" fill="url(#skinG)" stroke="#6a4430" stroke-width="2.6"/>
+            <ellipse cx="214" cy="298" rx="20" ry="12" fill="#ef8f86" opacity=".45"/><ellipse cx="306" cy="298" rx="20" ry="12" fill="#ef8f86" opacity=".45"/>
+            <!-- brows -->
+            <path id="browL" d="M204 228 C214 212 238 208 250 220 C238 216 220 220 208 234 Z" fill="#2f1c12"/>
+            <path id="browR" d="M314 230 C306 218 284 214 272 222 C284 222 300 226 312 236 Z" fill="#2f1c12"/>
+            <!-- left eye (open) -->
+            <g id="eyeL"><path d="M210 262 C214 244 248 242 254 262 C248 278 216 280 210 262 Z" fill="#fff" stroke="#6a4430" stroke-width="1.4"/>
+              <g class="pupil"><circle cx="232" cy="261" r="11" fill="#5a3218"/><circle cx="232" cy="261" r="6" fill="#1a0f09"/><circle cx="236.5" cy="256" r="3.6" fill="#fff"/><circle cx="228" cy="266" r="1.6" fill="#fff"/></g>
+              <path d="M206 258 C212 238 250 236 258 259 C248 246 216 246 206 258 Z" fill="#1a0f09"/>
+              <g stroke="#1a0f09" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M207 256 q-6 -2 -10 -8"/><path d="M212 249 q-5 -3 -7 -10"/><path d="M219 245 q-3 -4 -3 -10"/><path d="M227 243 q-1 -4 0 -9"/></g></g>
+            <g id="winkL" opacity="0" fill="none" stroke="#1a0f09" stroke-linecap="round"><path d="M210 264 C218 254 246 254 254 264" stroke-width="4.5"/><path d="M211 260 l-8 -4M216 256 l-6 -6M224 254 l-3 -7" stroke-width="3"/></g>
+            <!-- right eye (open by default, winks) -->
+            <g id="eyeR"><path d="M266 262 C272 242 306 244 310 262 C304 280 272 278 266 262 Z" fill="#fff" stroke="#6a4430" stroke-width="1.4"/>
+              <g class="pupil"><circle cx="288" cy="261" r="11" fill="#5a3218"/><circle cx="288" cy="261" r="6" fill="#1a0f09"/><circle cx="292.5" cy="256" r="3.6" fill="#fff"/><circle cx="284" cy="266" r="1.6" fill="#fff"/></g>
+              <path d="M262 259 C270 236 308 238 314 258 C304 246 272 246 262 259 Z" fill="#1a0f09"/>
+              <g stroke="#1a0f09" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M313 256 q6 -2 10 -8"/><path d="M308 249 q5 -3 7 -10"/><path d="M301 245 q3 -4 3 -10"/><path d="M293 243 q1 -4 0 -9"/></g></g>
+            <g id="winkR" opacity="0" fill="none" stroke="#1a0f09" stroke-linecap="round"><path d="M266 262 C274 270 302 270 310 262" stroke-width="4.5"/><path d="M309 262 l8 -3M304 266 l6 4" stroke-width="3"/></g>
+            <!-- nose -->
+            <path d="M264 276 C264 288 268 294 270 298" fill="none" stroke="#c98e65" stroke-width="3" stroke-linecap="round"/>
+            <path d="M254 300 C258 305 266 305 270 300" fill="none" stroke="#a8694a" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- mouths -->
+            <g id="mNeutral" opacity="0"><path d="M242 320 C252 326 268 326 280 318 C272 328 252 330 242 320 Z" fill="url(#lipG)"/></g>
+            <g id="mSmile"><path d="M236 313 C250 328 272 328 287 308 C281 330 250 336 236 313 Z" fill="url(#lipG)"/>
+              <path d="M236 313 C250 326 272 326 287 308" fill="none" stroke="#7a3328" stroke-width="2" stroke-linecap="round"/>
+              <path d="M234 312 q2 4 6 5 M289 307 q-1 5 -5 7" fill="none" stroke="#b97a5a" stroke-width="2" stroke-linecap="round"/></g>
+            <g id="mBig" opacity="0"><path d="M234 312 C248 332 274 332 290 306 C284 334 250 342 234 312 Z" fill="url(#lipG)"/>
+              <path d="M234 312 C248 330 274 330 290 306" fill="none" stroke="#7a3328" stroke-width="2" stroke-linecap="round"/>
+              <path d="M229 307 q2 5 7 6 M294 301 q-1 6 -6 8" fill="none" stroke="#b97a5a" stroke-width="2" stroke-linecap="round"/></g>
+            <g id="mSilly" opacity="0"><path d="M240 320 C252 324 268 322 284 310 C278 326 254 332 240 320 Z" fill="url(#lipG)"/><path d="M266 324 c0 9 11 9 11 0 Z" fill="#e57a7a"/></g>
+            <g id="hairFront" mask="url(#faceHole)"></g>
+          </g>
+          <!-- earrings -->
+          <g fill="none" stroke="#e3a93a" stroke-width="3.6" stroke-linecap="round"><path d="M181 284 a8 9 0 1 0 5 15"/><path d="M339 284 a8 9 0 1 1 -5 15"/></g>
+        </g></g>
+        <g id="sparkle" opacity="0"><path d="M392 360 C395 376 398 379 414 382 C398 385 395 388 392 404 C389 388 386 385 370 382 C386 379 389 376 392 360 Z" fill="#fff" stroke="#e8b23a" stroke-width="1.6"/><path d="M150 170 c2 9 4 11 13 13 c-9 2 -11 4 -13 13 c-2 -9 -4 -11 -13 -13 c9 -2 11 -4 13 -13z" fill="#fff" stroke="#e8b23a" stroke-width="1.4"/></g>
+        <path class="fade" style="--d:.6s" d="M404 420 C406 432 408 434 420 436 C408 438 406 440 404 452 C402 440 400 438 388 436 C400 434 402 432 404 420 Z" fill="#fff"/>
+      </svg>
+      <svg class="front" viewBox="0 0 520 520" role="group" aria-label="Herramientas de IA que uso"><g id="aiFront"></g></svg>
+      <div class="tip" id="tip"></div>
+    </div>
+    <span class="hint" data-en="the ideas in my head ✦ hover them">las ideas de mi cabeza ✦ pasá por encima</span>
+  </div>
+</section>
+
+<section id="historia">
+  <span class="kick" data-en="my story">mi historia</span>
+  <h2 data-en="Hard sciences, real business">Ciencias duras, negocios reales</h2>
+  <div class="about">
+    <div class="reveal">
+      <p data-en="I like being where <strong>technology, numbers and people</strong> meet. I went to an economics high school and then chose engineering, because I wanted to understand how things work from the inside.">Me gusta estar donde se cruzan <strong>la tecnología, los números y las personas</strong>. Fui a un colegio de economía y después elegí ingeniería, porque quería entender cómo funcionan las cosas por dentro.</p>
+      <p data-en="I spent 14 months selling face to face in California, in a language that wasn't mine. That's where I learned that confidence isn't something you have, it's something you build every day.">Pasé 14 meses vendiendo cara a cara en California, en un idioma que no era el mío. Ahí aprendí que la seguridad no se tiene: se construye todos los días.</p>
+      <p data-en="I learn fast, I'm not scared of what I haven't done yet, and when I take something on, <strong>I see it through</strong>.">Aprendo rápido, no le tengo miedo a lo que todavía no hice y cuando agarro algo, <strong>lo termino</strong>.</p>
+    </div>
+    <div class="facts reveal">
+      <div class="fact" style="--r:-1.5deg"><strong data-en="Last semester">Último cuatrimestre</strong><span data-en="of Computer Engineering, UNC">de Ingeniería en Computación, UNC</span></div>
+      <div class="fact" style="--r:1.2deg"><strong data-en="Bridge">Puente</strong><span data-en="between accounting and tech, at the same company">entre el área contable y la técnica, en la misma empresa</span></div>
+      <div class="fact" style="--r:-.8deg"><strong data-en="Argentinian & Italian">Argentina e italiana</strong><span data-en="dual citizenship, free to work in the EU">doble ciudadanía, puedo trabajar en la UE</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="aporte">
+  <span class="kick" data-en="why me">por qué yo</span>
+  <h2 data-en="What I bring to the table">Lo que pongo sobre la mesa</h2>
+  <div class="cards3">
+    <article class="card reveal" style="--c:#f3b59a">
+      <svg class="ico" viewBox="0 0 60 60" aria-hidden="true" filter="url(#rough)"><rect x="10" y="8" width="40" height="46" rx="6" fill="#fbe3d6" stroke="#2f3a4a" stroke-width="3"/><path d="M18 20h24M18 30h24M18 40h14" stroke="#2f3a4a" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="44" r="9" fill="#e8b23a" stroke="#2f3a4a" stroke-width="3"/></svg>
+      <h3 data-en="A head for numbers">Cabeza para los números</h3>
+      <p data-en="I know how a company's money and people actually move: reconciliations, suppliers, taxes, VAT and HR.">Sé cómo se mueven de verdad la plata y la gente de una empresa: conciliaciones, proveedores, impuestos, IVA y recursos humanos.</p>
+    </article>
+    <article class="card reveal" style="--c:#c9d2b4">
+      <svg class="ico" viewBox="0 0 60 60" aria-hidden="true" filter="url(#rough)"><rect x="6" y="12" width="48" height="30" rx="5" fill="#e6ecda" stroke="#2f3a4a" stroke-width="3"/><path d="M2 48h56" stroke="#2f3a4a" stroke-width="3.5" stroke-linecap="round"/><path d="M20 22l-6 5 6 5M40 22l6 5-6 5M33 20l-6 14" fill="none" stroke="#2f3a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3 data-en="An engineer's mind">Mente de ingeniera</h3>
+      <p data-en="I break problems down and build solutions, with AI as my co-pilot and my own judgment at the wheel.">Desarmo problemas y construyo soluciones, con la IA de copiloto y mi criterio al volante.</p>
+    </article>
+    <article class="card reveal" style="--c:#f6cf9a">
+      <svg class="ico" viewBox="0 0 60 60" aria-hidden="true" filter="url(#rough)"><path d="M8 14h30a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H22l-10 8v-8H8a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="#fdecd0" stroke="#2f3a4a" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="26" r="2.5" fill="#2f3a4a"/><circle cx="23" cy="26" r="2.5" fill="#2f3a4a"/><circle cx="32" cy="26" r="2.5" fill="#2f3a4a"/></svg>
+      <h3 data-en="I connect with people">Conecto con las personas</h3>
+      <p data-en="I listen, persuade and explain complex things simply, in Spanish, English and Italian.">Escucho, convenzo y explico lo complejo de forma simple, en español, inglés e italiano.</p>
+    </article>
+  </div>
+</section>
+
+<section id="experiencia">
+  <span class="kick" data-en="the road so far">el camino hasta acá</span>
+  <h2 data-en="Experience">Experiencia</h2>
+  <div class="tl">
+    <svg viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M19 0 C24 120 14 240 20 360 S26 600 18 760 S22 920 19 1000" fill="none" stroke="#2f3a4a" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/></svg>
+    <article class="job star reveal" style="--dot:#d9733f">
+      <span class="when" data-en="Feb 2025 – today">feb 2025 – hoy</span><span class="badge" data-en="now">ahora</span>
+      <h3 data-en="Systems &amp; Operations Analyst">Analista de Sistemas y Operaciones</h3>
+      <p class="org" data-en="Forest S.R.L. · Córdoba · internship &amp; final project">Forest S.R.L. · Córdoba · prácticas y proyecto final</p>
+      <div class="blocks">
+        <div class="blk" style="--c:#d9733f"><h4 data-en="Final project">Proyecto final</h4><p data-en="A system that tracks every supply order from request to delivery and times each step. I mapped the real process with the team, wrote the spec and I'm building it with Claude Code.">Un sistema que sigue cada pedido de insumos desde que se pide hasta que se entrega y mide cada etapa. Relevé el proceso con el equipo, armé la especificación y lo construyo con Claude Code.</p></div>
+        <div class="blk" style="--c:#8a9a6b"><h4 data-en="Accounting">Contabilidad</h4><p data-en="Bank reconciliations in Bejerman, invoices, supplier payments, taxes and the reports management uses to decide.">Conciliaciones bancarias en Bejerman, facturas, pagos, impuestos y los reportes con los que decide la gerencia.</p></div>
+        <div class="blk" style="--c:#6b8fb0"><h4 data-en="Website">Web</h4><p data-en="Designed and launched forestsrl.com.ar.">Diseñé y publiqué forestsrl.com.ar.</p></div>
+      </div>
+    </article>
+    <article class="job reveal" style="--dot:#8a9a6b">
+      <span class="when">2023 – 2024</span>
+      <h3 data-en="Private Tutor">Clases particulares</h3>
+      <p class="org" data-en="University students">Estudiantes universitarios</p>
+      <ul><li data-en="Helped classmates get through physics, calculus and electronics, finding the explanation that made each topic click.">Ayudé a compañeros con Física, Análisis Matemático y Electrónica, buscando la explicación que a cada uno le hiciera clic.</li></ul>
+    </article>
+    <article class="job reveal" style="--dot:#e8b23a">
+      <span class="when" data-en="2022 – 2023 · 14 months">2022 – 2023 · 14 meses</span>
+      <h3 data-en="Sales Lead">Encargada de ventas</h3>
+      <p class="org" data-en="Work and Travel · California, USA">Work and Travel · California, EE.UU.</p>
+      <ul><li data-en="Face-to-face skincare sales in English and Spanish, from the first hello to closing. I regularly beat my targets.">Venta cara a cara de cuidado de la piel, en inglés y español, del primer hola al cierre. Superaba mis objetivos seguido.</li></ul>
+    </article>
+  </div>
+</section>
+
+<section id="skills">
+  <span class="kick" data-en="hover the cards">pasá por las tarjetas</span>
+  <h2 data-en="What I know how to do">Lo que sé hacer</h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section id="formacion">
+  <span class="kick" data-en="where I learned">dónde aprendí</span>
+  <h2 data-en="Education &amp; languages">Formación e idiomas</h2>
+  <div class="edu">
+    <article class="reveal"><h3 data-en="Computer Engineering">Ingeniería en Computación</h3><p class="org" data-en="National University of Córdoba · 2022 – today">Universidad Nacional de Córdoba · 2022 – hoy</p><p data-en="Last semester, with my final project in progress.">Último cuatrimestre, con el proyecto final en marcha.</p></article>
+    <article class="reveal"><h3 data-en="High school diploma in Economics">Bachiller en Ciencias Económicas</h3><p class="org">Colegio La Salle Argüello · 2015 – 2020</p><p data-en="Student council delegate for 200+ students.">Delegada del consejo estudiantil, por más de 200 alumnos.</p></article>
+    <article class="reveal"><h3 data-en="English">Inglés</h3><p class="org">Instituto Saint Mark's · 2015 – 2020</p><p data-en="Six years of English. Chosen as best student.">Seis años de inglés. Elegida mejor estudiante.</p></article>
+  </div>
+  <div class="langs reveal" id="langList"></div>
+</section>
+
+<section id="tierra" class="ground">
+  <span class="kick" data-en="what keeps me grounded">mi cable a tierra</span>
+  <h2 data-en="Run, swim, breathe">Correr, nadar, respirar</h2>
+  <p class="reveal" data-en="When my head is full, I go outside. I <strong>run</strong> to clear it and <strong>swim</strong> to quiet it. That calm is what keeps me steady when everything else moves fast.">Cuando tengo la cabeza llena, salgo. <strong>Corro</strong> para despejarla y <strong>nado</strong> para calmarla. Esa calma es la que me sostiene cuando todo lo demás va rápido.</p>
+  <svg id="waves" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path id="w2" fill="#bfd0de" opacity=".7"/><path id="w1" fill="#8fb0c8" opacity=".75"/></svg>
+</section>
+</main>
+
+<footer id="contacto">
+  <p class="bye">Let's build something <span>interesting.</span></p>
+  <div class="contact">
+    <a class="chip" id="mail" href="mailto:sabenamariapilar@gmail.com">✉ sabenamariapilar@gmail.com</a>
+    <a class="chip" href="tel:+5493517609077">☎ +54 9 351 760-9077</a>
+    <span class="chip" style="cursor:default">✦ <span data-en="Born Nov 27, 2002">Nacida el 27/11/2002</span></span>
+    <a class="chip" href="https://www.linkedin.com/in/mar%C3%ADa-pilar-sabena-19a236238" target="_blank" rel="noopener">in LinkedIn</a>
+    <a class="chip" href="https://github.com/pilarsabena" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <a class="btn main dl" href="Maria-Pilar-Sabena-CV-ES.pdf" download data-en="↓ Download my CV">↓ Descargá mi CV</a>
+  <p class="copy" data-en="Built by me, with a little help from AI · © 2026">Construido por mí, con una ayudita de la IA · © 2026</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+let LANG = 'es';
+const T = (es, en) => LANG === 'en' ? en : es;
+
+const AIS = [
+  {n:'Claude', c:'#d9733f', es:'Mi compañera para pensar, escribir y construir mi proyecto final.', en:'My partner for thinking, writing and building my final project.'},
+  {n:'ChatGPT', c:'#10a37f', es:'Para arrancar cuando la hoja está en blanco.', en:'For getting started when the page is blank.'},
+  {n:'Gemini', c:'#8b6cf6', es:'Para investigar y comparar fuentes rápido.', en:'For research and comparing sources fast.'},
+  {n:'Copilot', c:'#6b8fb0', es:'Para programar con la IA al lado del código.', en:'For coding with AI right next to the code.'},
+  {n:'DeepSeek', c:'#4d6bfe', es:'Para probar otro enfoque cuando algo no me cierra.', en:"For trying another angle when something doesn't add up."}
+];
+const SKILLS = [
+  {t:{es:'Herramientas de IA',en:'AI tools'}, c:'#e8b23a', bg:'#fdecd0', tags:['Claude','Claude Code','ChatGPT','Gemini','Copilot','DeepSeek','Cursor'],
+   how:{es:'Las uso para investigar, escribir especificaciones, programar y documentar. Siempre reviso lo que generan.',en:'I use them to research, write specs, code and document. I always review what they produce.'}},
+  {t:{es:'Programación',en:'Programming'}, c:'#6b8fb0', bg:'#dde7f0', tags:['Python','SQL','Java','C / C++','Git','HTML / CSS'],
+   how:{es:'La base de la carrera. Con SQL armo y consulto bases de datos; con Git y HTML/CSS publiqué sitios reales.',en:'The backbone of my degree. I design and query databases with SQL, and launched real sites with Git and HTML/CSS.'}},
+  {t:{es:'Finanzas',en:'Finance'}, c:'#d9733f', bg:'#fbe3d6', tags:['Bejerman','Excel',{es:'Conciliaciones',en:'Reconciliations'},{es:'Impuestos e IVA',en:'Taxes & VAT'},{es:'RRHH',en:'HR'}],
+   how:{es:'Todos los días en Forest: concilio bancos en Bejerman, cruzo datos en Excel y preparo reportes para la gerencia.',en:'Every day at Forest: I reconcile banks in Bejerman, cross-check in Excel and prepare reports for management.'}},
+  {t:{es:'Embebidos',en:'Embedded'}, c:'#8a9a6b', bg:'#e6ecda', tags:['Verilog',{es:'Electrónica Digital I-III',en:'Digital Electronics I-III'},{es:'Arquitectura de Computadoras',en:'Computer Architecture'}],
+   how:{es:'Diseño de hardware digital: entender la computadora desde el circuito hasta el software.',en:'Digital hardware design: understanding the computer from the circuit up to the software.'}},
+  {t:{es:'Telecomunicaciones',en:'Telecom'}, c:'#6b8fb0', bg:'#e3ecf2', tags:[{es:'Redes',en:'Networks'},{es:'Comunicación de datos',en:'Data communications'},{es:'Teoría de las comunicaciones',en:'Communication theory'},{es:'Seguridad',en:'Security'}],
+   how:{es:'Cómo viajan los datos y cómo protegerlos, de las redes locales a las constelaciones de satélites.',en:'How data travels and how to protect it, from local networks to satellite constellations.'}},
+  {t:{es:'Personas',en:'People'}, c:'#d9733f', bg:'#fdeee3', tags:[{es:'Ventas',en:'Sales'},{es:'Negociación',en:'Negotiation'},{es:'Presentaciones',en:'Presenting'},{es:'Explicar simple',en:'Explaining simply'}],
+   how:{es:'Vendí en otro idioma y di clases: sé escuchar, convencer y hacer fácil lo complejo.',en:'I sold in another language and tutored: I know how to listen, persuade and make complex things easy.'}}
+];
+const LANGS = [{es:'Español',en:'Spanish',lv:{es:'Nativo',en:'Native'},p:100,c:'#d9733f'},{es:'Inglés',en:'English',lv:{es:'Fluido / bilingüe',en:'Fluent / bilingual'},p:95,c:'#6b8fb0'},
+               {es:'Italiano',en:'Italian',lv:{es:'Conversacional',en:'Conversational'},p:55,c:'#8a9a6b'},{es:'Portugués',en:'Portuguese',lv:{es:'Comprensión lectora',en:'Reading'},p:35,c:'#e8b23a'}];
+const WORDS = {es:['los números','el código','las personas','las ideas','los resultados'], en:['numbers','code','people','ideas','results']};
+const tx = v => typeof v === 'string' ? v : v[LANG];
+
+/* ── AI ideas orbiting the portrait ── */
+(() => {
+  const back = document.getElementById('aiBack'), front = document.getElementById('aiFront'), tip = document.getElementById('tip'), wrap = document.getElementById('portrait');
+  const CX = 260, CY = 118, RX = 255, RY = 54, TILT = -.06;
+  let d = ''; for(let i=0;i<=80;i++){ const a=i/80*6.283, x=Math.cos(a)*RX, y=Math.sin(a)*RY; d += (i?'L':'M')+(CX+x*Math.cos(TILT)-y*Math.sin(TILT)).toFixed(1)+' '+(CY+x*Math.sin(TILT)+y*Math.cos(TILT)).toFixed(1)+' '; }
+  document.getElementById('orbitPath').setAttribute('d', d+'Z');
+  const items = AIS.map((it,i) => {
+    const g = document.createElementNS(NS,'g'); g.classList.add('ai'); g.setAttribute('tabindex','0'); g.setAttribute('role','button'); g.setAttribute('aria-label', it.n);
+    const w = it.n.length*11 + 36;
+    g.innerHTML = `<ellipse class="glow" rx="${w/2+18}" ry="36" fill="${it.c}" opacity=".45" filter="url(#soft)"/>
+      <g filter="url(#rough)"><ellipse rx="${w/2+6}" ry="22" fill="#fffdf8" stroke="#2f3a4a" stroke-width="2.4"/><circle cx="${-w/2+12}" r="7" fill="${it.c}"/></g>
+      <text x="9" y="7" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="23" fill="#2f3a4a">${it.n}</text>`;
+    back.appendChild(g);
+    const o = {g, it, a: i/AIS.length*6.283 + .4, hot:false};
+    const show = () => { o.hot = true; g.classList.add('on'); if(window.PilarFace) PilarFace('wow'); const r = g.getBoundingClientRect(), W = wrap.getBoundingClientRect();
+      tip.innerHTML = `<b>${it.n}</b>${it[LANG]}`; tip.classList.add('on');
+      tip.style.left = Math.max(0, Math.min(W.width-230, r.left - W.left + r.width/2 - 115))+'px'; tip.style.top = (r.bottom - W.top + 8)+'px'; };
+    const hide = () => { o.hot = false; g.classList.remove('on'); tip.classList.remove('on'); };
+    g.addEventListener('pointerenter', show); g.addEventListener('pointerleave', hide); g.addEventListener('focus', show); g.addEventListener('blur', hide);
+    g.addEventListener('click', e => { e.stopPropagation(); o.hot ? hide() : show(); });
+    return o;
+  });
+  document.addEventListener('click', () => items.forEach(o => { o.hot = false; o.g.classList.remove('on'); tip.classList.remove('on'); }));
+  let last = performance.now();
+  (function spin(now){
+    const dt = Math.min(50, now-last); last = now; const hold = items.some(o => o.hot);
+    items.forEach(o => { if(!hold && !reduce) o.a += dt*.0002;
+      const x=Math.cos(o.a)*RX, y=Math.sin(o.a)*RY, px=CX+x*Math.cos(TILT)-y*Math.sin(TILT), py=CY+x*Math.sin(TILT)+y*Math.cos(TILT), dep=Math.sin(o.a);
+      o.g.setAttribute('transform', `translate(${px.toFixed(1)} ${py.toFixed(1)}) scale(${((.84+.2*dep)*(o.hot?1.12:1)).toFixed(3)})`);
+      o.g.style.opacity = (.6+.4*(dep+1)/2).toFixed(2);
+      const want = dep > 0 ? front : back; if(o.g.parentNode !== want) want.appendChild(o.g); });
+    requestAnimationFrame(spin);
+  })(last);
+})();
+
+/* ── caricature: voluminous coily curls, eyes, expressions ── */
+(() => {
+  let seed = 21; const rnd = () => (seed = (seed*9301+49297)%233280)/233280;
+  const back = document.getElementById('hairBack'), front = document.getElementById('hairFront');
+  // hair silhouette (big, voluminous, wider at the shoulders)
+  const SIL = [[260,112],[312,116],[352,140],[378,182],[388,236],[394,300],[402,370],[406,430],[398,480],[122,480],[114,430],[118,370],[126,300],[132,236],[142,182],[168,140],[208,116]];
+  const inside = (x, y, poly) => { let c = false; for(let i=0,j=poly.length-1;i<poly.length;j=i++){ const [xi,yi] = poly[i], [xj,yj] = poly[j];
+    if(((yi>y) !== (yj>y)) && (x < (xj-xi)*(y-yi)/(yj-yi)+xi)) c = !c; } return c; };
+  const faceZone = (x, y) => (((x-260)/86)**2 + ((y-266)/100)**2 < 1) || (y > 330 && x > 212 && x < 308);
+  const coil = (cx, cy, r, parent, tone) => {
+    const g = document.createElementNS(NS,'g');
+    const base = ['#2e1a10','#3a2316','#45291a'][tone%3], mid = ['#6b4226','#7a4e2e','#5e3a22'][tone%3], hi = ['#a0683c','#b57a45','#8c5a33'][tone%3];
+    let sp = ''; const turns = 1.7, n = 22, rot = rnd()*6.28;
+    for(let i=0;i<=n;i++){ const t = i/n, a = rot + t*turns*6.283, rr = r*(.85 - t*.55); sp += (i?'L':'M') + (cx+Math.cos(a)*rr).toFixed(1)+' '+(cy+Math.sin(a)*rr*.9).toFixed(1)+' '; }
+    g.innerHTML = `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${base}"/>
+      <path d="${sp}" fill="none" stroke="${mid}" stroke-width="${(r*.24).toFixed(1)}" stroke-linecap="round"/>
+      <path d="M${(cx-r*.55).toFixed(1)} ${(cy-r*.35).toFixed(1)} q${(r*.4).toFixed(1)} ${(-r*.45).toFixed(1)} ${(r*.9).toFixed(1)} ${(-r*.2).toFixed(1)}" fill="none" stroke="${hi}" stroke-width="${(r*.16).toFixed(1)}" stroke-linecap="round"/>`;
+    parent.appendChild(g); return g; };
+  // solid base so there are no gaps
+  const basePath = document.createElementNS(NS,'path');
+  basePath.setAttribute('d', 'M' + SIL.map(p => p.join(' ')).join(' L') + ' Z'); basePath.setAttribute('fill','#2e1a10'); back.appendChild(basePath);
+  // clusters that sway gently
+  const clusters = Array.from({length:6}, () => { const g = document.createElementNS(NS,'g'); g.classList.add('cl'); return g; });
+  const fclusters = Array.from({length:6}, () => { const g = document.createElementNS(NS,'g'); g.classList.add('cl'); return g; });
+  clusters.forEach(c => back.appendChild(c)); fclusters.forEach(c => front.appendChild(c));
+  const pick = (x, y, arr) => arr[Math.min(5, Math.floor((x < 260 ? 0 : 3) + Math.min(2, Math.max(0, (y-90)/140))))];
+  // back coils over the whole silhouette, rows from top to bottom
+  for(let y=114; y<=486; y+=15) for(let x=110; x<=410; x+=15){
+    const jx = x + (rnd()-.5)*9 + ((y/17)%2 ? 9 : 0), jy = y + (rnd()-.5)*7;
+    if(!inside(jx, Math.min(jy, 479), SIL)) continue;
+    coil(jx, jy, 10 + rnd()*4, pick(jx, jy, clusters), Math.floor(rnd()*3)); }
+  // edge coils: make the outline bumpy and voluminous
+  for(let i=0;i<SIL.length;i++){ const [x1,y1] = SIL[i], [x2,y2] = SIL[(i+1)%SIL.length]; if(y1 >= 479 && y2 >= 479) continue;
+    const L = Math.hypot(x2-x1, y2-y1), n = Math.max(1, Math.round(L/20));
+    for(let k=0;k<n;k++){ const t = k/n, x = x1+(x2-x1)*t, y = y1+(y2-y1)*t; coil(x, y, 11 + rnd()*3, pick(x, y, clusters), Math.floor(rnd()*3)); } }
+  // front coils framing the face (hairline + sides over the shoulders)
+  for(let y=118; y<=486; y+=14) for(let x=130; x<=390; x+=14){
+    const jx = x + (rnd()-.5)*8 + ((y/16)%2 ? 8 : 0), jy = y + (rnd()-.5)*6;
+    if(!inside(jx, Math.min(jy, 479), SIL) || faceZone(jx, jy)) continue;
+    const nearFace = (((jx-260)/112)**2 + ((jy-262)/126)**2) < 1, side = (jx < 196 || jx > 324) && jy > 290;
+    if(!(nearFace || side || jy < 176)) continue;
+    coil(jx, jy, 9 + rnd()*4, pick(jx, jy, fclusters), Math.floor(rnd()*3)); }
+  // eyes follow the cursor
+  const svg = document.getElementById('me'), pupils = [...svg.querySelectorAll('.pupil')], m = {x:-1, y:-1};
+  addEventListener('pointermove', e => { m.x = e.clientX; m.y = e.clientY; });
+  (function look(){ if(m.x >= 0){ const r = svg.getBoundingClientRect(), ex = r.left + r.width*.5, ey = r.top + r.height*.5, dx = m.x-ex, dy = m.y-ey, d = Math.hypot(dx,dy)||1, k = Math.min(1, d/320);
+      pupils.forEach(p => p.setAttribute('transform', `translate(${(dx/d*4.5*k).toFixed(1)} ${(dy/d*3*k).toFixed(1)})`)); }
+    requestAnimationFrame(look); })();
+  // expressions: neutral → smile → wink → silly, with soft transitions
+  const $ = id => document.getElementById(id);
+  const M = {neutral:$('mNeutral'), smile:$('mSmile'), big:$('mBig'), silly:$('mSilly')};
+  [...Object.values(M), $('eyeL'), $('eyeR'), $('winkL'), $('winkR'), $('sparkle')].forEach(el => el.style.transition = 'opacity .35s ease');
+  let cur = 'smile', tm;
+  function face(st, hold){ cur = st;
+    const mouth = st === 'hover' ? 'big' : st;
+    Object.entries(M).forEach(([n,el]) => el.style.opacity = n === mouth ? 1 : 0);
+    $('eyeR').style.opacity = 1; $('winkR').style.opacity = 0;
+    $('eyeL').style.opacity = 1; $('winkL').style.opacity = 0;
+    $('sparkle').style.opacity = st === 'hover' ? 1 : 0;
+    const lift = st === 'silly' ? -6 : st === 'hover' ? -3 : 0;
+    $('browL').style.transition = $('browR').style.transition = 'transform .35s ease';
+    $('browL').style.transform = `translateY(${lift}px)`; $('browR').style.transform = `translateY(${st === 'silly' ? 3 : 0}px)`;
+    $('head').style.transition = 'transform .6s ease'; $('head').style.transformOrigin = '260px 300px';
+    $('head').style.transform = st === 'silly' ? 'rotate(4deg)' : 'rotate(-2deg)';
+    clearTimeout(tm); if(!hold && st !== 'smile' && st !== 'neutral') tm = setTimeout(() => face('smile'), 1800); }
+  window.PilarFace = s => face(s === 'wow' ? 'hover' : s);
+  face('smile', true);
+  svg.addEventListener('pointerenter', () => face('hover', true));
+  svg.addEventListener('pointerleave', () => face('smile', true));
+  const seq = ['silly','neutral','smile']; let si = 0;
+  svg.addEventListener('click', () => face(seq[si++ % 3]));
+  // section enter / leave
+  new IntersectionObserver(es => es.forEach(e => face(e.isIntersecting ? 'smile' : 'neutral', true)), {threshold:.35}).observe(svg);
+  // natural blink
+  setInterval(() => { if(reduce) return; ['eyeL','eyeR'].forEach(id => { const e = $(id); e.style.transformBox = 'fill-box'; e.style.transformOrigin = 'center';
+    e.animate([{transform:'scaleY(1)'},{transform:'scaleY(.08)'},{transform:'scaleY(1)'}], {duration:160}); }); }, 3400 + Math.random()*1500);
+  // breathing + curls swaying (GSAP if available, CSS fallback)
+  const go = () => {
+    if(reduce) return;
+    if(window.gsap){
+      gsap.to('#person', {y:-4, scale:1.008, transformOrigin:'260px 500px', duration:3, yoyo:true, repeat:-1, ease:'sine.inOut'});
+    }
+  };
+  if(document.readyState === 'complete') go(); else addEventListener('load', go);
+})();
+
+/* ── rotating word ── */
+(() => { let i = 0; const el = document.getElementById('word');
+  setInterval(() => { if(reduce) return; i = (i+1) % WORDS.es.length; el.style.opacity = 0; setTimeout(() => { el.textContent = WORDS[LANG][i]; el.style.opacity = 1; }, 250); }, 2400); })();
+
+/* ── render dynamic parts ── */
+function render(){
+  document.getElementById('cards').innerHTML = SKILLS.map(s => `
+    <div class="flip reveal seen" tabindex="0" style="--c:${s.c};--bg:${s.bg}"><div class="flip-in">
+      <div class="face"><h3>${s.t[LANG]}</h3><div class="tags">${s.tags.map(t => `<span class="tag">${tx(t)}</span>`).join('')}</div><span class="hint2">${T('cómo lo uso ↻','how I use it ↻')}</span></div>
+      <div class="face back"><h3>${T('Cómo lo uso','How I use it')}</h3><p>${s.how[LANG]}</p></div>
+    </div></div>`).join('');
+  document.querySelectorAll('.flip').forEach(f => f.addEventListener('click', () => f.classList.toggle('on')));
+  document.getElementById('langList').innerHTML = LANGS.map(l => `<div class="lrow"><strong>${l[LANG]}</strong><div class="bar" style="--c:${l.c};--p:${l.p}%"><i></i></div><small>${l.lv[LANG]}</small></div>`).join('');
+}
+
+/* ── underlines + reveal ── */
+const UL = ['#d9733f','#8a9a6b','#e8b23a','#6b8fb0'];
+document.querySelectorAll('h2').forEach((h,i) => h.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C70 4 150 18 220 8 S285 10 297 13" fill="none" stroke="${UL[i%4]}" stroke-width="6" stroke-linecap="round" filter="url(#rough)"/></svg>`));
+
+/* ── gentle waves ── */
+(() => { const a = document.getElementById('w1'), b = document.getElementById('w2'); let t = 0;
+  const wave = (base, amp, len, k) => { let d = 'M0 110'; for(let x=0;x<=1000;x+=20) d += ` L${x} ${(base + Math.sin(x/len + t + k)*amp).toFixed(1)}`; return d + ' L1000 110 Z'; };
+  (function f(){ if(!reduce) t += .012; b.setAttribute('d', wave(40, 10, 90, 1)); a.setAttribute('d', wave(65, 9, 70, 0)); requestAnimationFrame(f); })(); })();
+
+/* ── language ── */
+const tr = [...document.querySelectorAll('[data-en]')].map(el => ({el, es: el.innerHTML, en: el.dataset.en}));
+function setLang(L){
+  LANG = L; document.documentElement.lang = L;
+  tr.forEach(o => { const svg = o.el.querySelector(':scope > svg'); o.el.innerHTML = o[L]; if(svg) o.el.appendChild(svg); });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
+  document.querySelectorAll('.dl').forEach(a => a.href = L === 'en' ? 'Maria-Pilar-Sabena-CV-EN.pdf' : 'Maria-Pilar-Sabena-CV-ES.pdf');
+  document.getElementById('word').textContent = WORDS[L][0];
+  document.title = T('María Pilar Sabena · Ingeniería, números y personas','María Pilar Sabena · Engineering, numbers and people');
+  render();
+  try{ localStorage.setItem('lang', L); }catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+let saved = 'es'; try{ saved = localStorage.getItem('lang') || 'es'; }catch(e){}
+setLang(saved);
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('section, .reveal').forEach(s => io.observe(s));
+
+/* ── copy email ── */
+(() => { const a = document.getElementById('mail'), t = document.getElementById('toast'); let tm;
+  a.addEventListener('click', e => { if(!navigator.clipboard) return; e.preventDefault();
+    navigator.clipboard.writeText('sabenamariapilar@gmail.com').then(() => { t.textContent = T('¡Mail copiado! ✦','Email copied! ✦'); t.classList.add('on'); clearTimeout(tm); tm = setTimeout(() => t.classList.remove('on'), 2200); }).catch(() => location.href = a.href); }); })();
+</script>
+</body>
+</html>
